@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Zero IDE</title>
+    <link href="https://cdn.jsdelivr.net/npm/@vscode/codicons@4.4.0/dist/codicon.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Title Bar -->
+        <header class="title-bar">
+            <div class="title-bar-left">
+                <img src="vscode-icon.svg" alt="Icon" class="icon"/>
+                <div class="menu">
+                    <div class="menu-item-container">
+                        <span id="file-menu-item">File</span>
+                        <div class="dropdown-menu" id="file-menu-dropdown">
+                            <div class="dropdown-item" id="open-folder">Open Folder...</div>
+                        </div>
+                    </div>
+                    <span>Edit</span>
+                    <span>View</span>
+                    <span>Go</span>
+                    <span>Run</span>
+                    <span>Help</span>
+                </div>
+            </div>
+            <div class="title-bar-center">
+                <span>Welcome - zero-ide</span>
+            </div>
+            <div class="title-bar-right">
+                <div class="window-controls">
+                    <div class="control-button minimize"></div>
+                    <div class="control-button maximize"></div>
+                    <div class="control-button close"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Activity Bar -->
+            <nav class="activity-bar">
+                <div class="action-item active" id="files-icon"><i class="codicon codicon-files"></i></div>
+                <div class="action-item"><i class="codicon codicon-search"></i></div>
+                <div class="action-item" id="chat-icon"><i class="codicon codicon-comment-discussion"></i></div>
+                <div class="action-item"><i class="codicon codicon-debug-alt"></i></div>
+                <div class="action-item-bottom"><i class="codicon codicon-account"></i></div>
+                <div class="action-item-bottom"><i class="codicon codicon-gear"></i></div>
+            </nav>
+
+            <!-- Sidebar / Explorer -->
+            <aside class="sidebar">
+                <div class="sidebar-header">EXPLORER</div>
+                <div class="file-list"></div>
+            </aside>
+
+            <!-- Left Resizer Handle -->
+            <div id="resizer"></div>
+
+            <!-- Editor Group -->
+            <section class="editor-group">
+                <div class="editor-tabs"></div>
+                <div id="editor-container"></div>
+            </section>
+
+            <!-- Right Resizer Handle -->
+            <div id="right-resizer" class="panel-hidden"></div>
+
+            <!-- Right Side Panel (Builder Chat) -->
+            <aside class="right-panel panel-hidden">
+                <div class="panel-header">BUILDER CHAT</div>
+                <div class="chat-messages"></div>
+                <div class="chat-input-area">
+                    <div id="chat-input" contenteditable="true"></div>
+                    <button id="chat-send-btn"><i class="codicon codicon-send"></i></button>
+                    <div id="mention-suggestions" class="suggestions-hidden"></div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <div class="status-left">
+                <i class="codicon codicon-source-control"></i>
+                <span>main</span>
+            </div>
+            <div class="status-right">
+                <span id="line-col-status">Ln 1, Col 1</span>
+                <span>UTF-8</span>
+                <i class="codicon codicon-bell"></i>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Diff Modal for Accepting Changes -->
+    <div id="diff-modal-overlay" class="modal-hidden">
+        <div id="diff-modal">
+            <div class="modal-header">
+                <h3>AI Suggested Change</h3>
+                <span id="diff-file-path"></span>
+            </div>
+            <div id="diff-container"></div>
+            <div class="modal-footer">
+                <button id="reject-changes" class="modal-btn secondary">Reject</button>
+                <button id="accept-changes" class="modal-btn primary">Accept Changes</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
